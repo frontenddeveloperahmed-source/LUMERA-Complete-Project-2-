@@ -1,0 +1,39 @@
+rules_version = '2';
+
+/* ============================================================================
+   LUMERA — firebase-storage.rules
+   ----------------------------------------------------------------------------
+   SECURE default rules for the optional cloud backup feature.
+
+   Deploy: Firebase Console > Storage > Rules > paste this file > Publish.
+   (or:  firebase deploy --only storage  from the Firebase CLI)
+
+   These rules REQUIRE a signed-in user (the app signs in anonymously when
+   you enable it — see firebase-config.js step 5). That keeps random
+   strangers from reading or writing your bucket while still letting the
+   LUMERA app back up your data.
+
+   Note: anonymous auth is used because LUMERA has no accounts. If you want
+   only YOUR devices to upload, replace the allow rules with
+   `allow read, write: if request.auth != null && request.auth.uid == "YOUR_UID";`
+   ========================================================================== */
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    /* LUMERA archives folder — the only path this app writes to. */
+    match /project-archives/LUMERA/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+                   && request.resource.size < 200 * 1024 * 1024
+                   && (request.resource.contentType.matches('application/.*') ||
+                       request.resource.contentType.matches('image/.*') ||
+                       fileName.matches('.*\\.(zip|json)'));
+    }
+
+    /* Everything else in the bucket stays locked. */
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

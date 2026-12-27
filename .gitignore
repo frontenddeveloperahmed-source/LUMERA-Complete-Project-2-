@@ -1,0 +1,46 @@
+# ============================================================
+# LUMERA — .gitignore
+# Ready for a clean GitHub / GitHub Pages repository.
+# ============================================================
+
+# --- OS junk ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Logs & temp ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.temp/
+tmp/
+
+# --- Environment & SECRETS (never commit these) ---
+.env
+.env.*
+!.env.example
+firebase-service-account*.json
+*-firebase-adminsdk-*.json
+google-services.json
+GoogleService-Info.plist
+
+# --- Build tooling (only if you add any later) ---
+node_modules/
+dist/
+build/
+.firebase/
+firebase-debug.log
+.firebaserc
